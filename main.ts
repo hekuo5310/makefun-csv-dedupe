@@ -22,6 +22,11 @@ const entry = [
   "  [header, ...kept].join('\\n') + '\\n', 'utf8');",
 ].join('\n');
 
+// Draft notes: a Set gives exact whole-line comparison with first
+// occurrence kept, which is the whole specification in one pass.
+// The header is separated before dedupe so it can never be dropped
+// as a duplicate, and the trailing empty line is removed before
+// splitting rows so it cannot become a phantom record.
 // Gate cap for the judged program text: 1000 characters.
 const cap = 1000;
 if ([...entry].length > cap) {
